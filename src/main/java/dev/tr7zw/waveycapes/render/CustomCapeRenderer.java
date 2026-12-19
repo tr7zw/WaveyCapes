@@ -100,12 +100,12 @@ public class CustomCapeRenderer {
                     positionMatrices[Math.max(part - 1, 0)], positionMatrices[part], CAPE_WIDTH / 2F,
                     part * (CAPE_HEIGHT / PART_COUNT), -CAPE_DEPTH, -CAPE_WIDTH / 2F, part * (CAPE_HEIGHT / PART_COUNT),
                     -CAPE_DEPTH, CAPE_WIDTH / 2F, (part + 1) * (CAPE_HEIGHT / PART_COUNT), -CAPE_DEPTH,
-                    light == 15728880, frontNormalVecs[part]);
+                    false, frontNormalVecs[part]);
             backNormalVecs[part] = getNormalVec(positionMatrices[Math.max(part - 1, 0)],
                     positionMatrices[Math.max(part - 1, 0)], positionMatrices[part], CAPE_WIDTH / 2F,
                     (part + 1) * (CAPE_HEIGHT / PART_COUNT), 0, -CAPE_WIDTH / 2F,
                     (part + 1) * (CAPE_HEIGHT / PART_COUNT), 0, CAPE_WIDTH / 2F, part * (CAPE_HEIGHT / PART_COUNT), 0,
-                    light == 15728880, backNormalVecs[part]);
+                    false, backNormalVecs[part]);
 
             poseStack.popPose();
         }
@@ -119,7 +119,7 @@ public class CustomCapeRenderer {
                 float maxV = texelV;
 
                 Vector3 normalVec = getNormalVec(positionMatrices[0], positionMatrices[0], positionMatrices[0],
-                        CAPE_WIDTH / 2, 0, 0, -CAPE_WIDTH / 2, 0, 0, CAPE_WIDTH / 2, 0, CAPE_DEPTH, light == 15728880,
+                        CAPE_WIDTH / 2, 0, 0, -CAPE_WIDTH / 2, 0, 0, CAPE_WIDTH / 2, 0, CAPE_DEPTH, false,
                         NORMAL_FACE);
 
                 VertexConsumerUtil.addVertex(bufferBuilder, positionMatrices[0], CAPE_WIDTH / 2, 0, 0, maxU, maxV,
@@ -143,7 +143,7 @@ public class CustomCapeRenderer {
 
                 Vector3 normalVec = getNormalVec(positionMatrices[part], positionMatrices[part], positionMatrices[part],
                         CAPE_WIDTH / 2F, CAPE_HEIGHT, -CAPE_DEPTH, -CAPE_WIDTH / 2F, CAPE_HEIGHT, -CAPE_DEPTH,
-                        CAPE_WIDTH / 2F, CAPE_HEIGHT, 0, light == 15728880, NORMAL_FACE);
+                        CAPE_WIDTH / 2F, CAPE_HEIGHT, 0, false, NORMAL_FACE);
 
                 VertexConsumerUtil.addVertex(bufferBuilder, positionMatrices[part], CAPE_WIDTH / 2F, CAPE_HEIGHT,
                         -CAPE_DEPTH, maxU, minV, OverlayTexture.NO_OVERLAY, light, normalVec.x, normalVec.y,
@@ -166,7 +166,7 @@ public class CustomCapeRenderer {
             Vector3 normalVec = getNormalVec(positionMatrices[part], positionMatrices[part],
                     positionMatrices[Math.max(part - 1, 0)], -CAPE_WIDTH / 2F, (part + 1) * (CAPE_HEIGHT / PART_COUNT),
                     0, -CAPE_WIDTH / 2F, (part + 1) * (CAPE_HEIGHT / PART_COUNT), -CAPE_DEPTH, -CAPE_WIDTH / 2F,
-                    part * (CAPE_HEIGHT / PART_COUNT), 0, light == 15728880, NORMAL_FACE);
+                    part * (CAPE_HEIGHT / PART_COUNT), 0, false, NORMAL_FACE);
 
             VertexConsumerUtil.addVertex(bufferBuilder, positionMatrices[part], -CAPE_WIDTH / 2F,
                     (part + 1) * (CAPE_HEIGHT / PART_COUNT), 0, minU, maxV, OverlayTexture.NO_OVERLAY, light,
@@ -187,7 +187,7 @@ public class CustomCapeRenderer {
             normalVec = getNormalVec(positionMatrices[part], positionMatrices[part],
                     positionMatrices[Math.max(part - 1, 0)], CAPE_WIDTH / 2F, (part + 1) * (CAPE_HEIGHT / PART_COUNT),
                     -CAPE_DEPTH, CAPE_WIDTH / 2F, (part + 1) * (CAPE_HEIGHT / PART_COUNT), 0, CAPE_WIDTH / 2F,
-                    part * (CAPE_HEIGHT / PART_COUNT), -CAPE_DEPTH, light == 15728880, NORMAL_FACE);
+                    part * (CAPE_HEIGHT / PART_COUNT), -CAPE_DEPTH, false, NORMAL_FACE);
 
             VertexConsumerUtil.addVertex(bufferBuilder, positionMatrices[part], CAPE_WIDTH / 2F,
                     (part + 1) * (CAPE_HEIGHT / PART_COUNT), -CAPE_DEPTH, minU, maxV, OverlayTexture.NO_OVERLAY, light,
