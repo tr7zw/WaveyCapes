@@ -31,11 +31,11 @@ public class NMSUtil {
             customCape[i] = modelPart.getChild("customCape_" + i);
         }
         //? } else {
-        /*
-         for (int i = 0; i < 16; i++) {
-            ModelPart base = new ModelPart(64, 32, 0, i);
-            customCape[i] = base.addBox(-5.0F, (float)i, -1.0F, 10.0F, 1.0F, 1F);
-         }
+
+        /*for (int i = 0; i < 16; i++) {
+           ModelPart base = new ModelPart(64, 32, 0, i);
+           customCape[i] = base.addBox(-5.0F, (float)i, -1.0F, 10.0F, 1.0F, 1F);
+        }
         *///? }
         return customCape;
     }

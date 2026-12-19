@@ -1,30 +1,30 @@
 //? if forge {
-/*
- package dev.tr7zw.waveycapes;
 
- import net.minecraftforge.api.distmarker.Dist;
- import net.minecraftforge.fml.DistExecutor;
- import net.minecraftforge.fml.common.Mod;
- import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
- import dev.tr7zw.transition.loader.ModLoaderUtil;
+/*package dev.tr7zw.waveycapes;
 
- @Mod("waveycapes")
- public class WaveyCapesBootstrap {
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import dev.tr7zw.transition.loader.ModLoaderUtil;
 
- public WaveyCapesBootstrap(FMLJavaModLoadingContext context) {
-        ModLoaderUtil.setModLoadingContext(context);
- 	DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> { 
-         new WaveyCapesMod().init();
-        });
- }
-    public WaveyCapesBootstrap() {
-        this(FMLJavaModLoadingContext.get());
-    }
+@Mod("waveycapes")
+public class WaveyCapesBootstrap {
 
- }
+public WaveyCapesBootstrap(FMLJavaModLoadingContext context) {
+       ModLoaderUtil.setModLoadingContext(context);
+	DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> { 
+        new WaveyCapesMod().init();
+       });
+}
+   public WaveyCapesBootstrap() {
+       this(FMLJavaModLoadingContext.get());
+   }
+
+}
 *///? } else if neoforge {
-/*
-package dev.tr7zw.waveycapes;
+
+/*package dev.tr7zw.waveycapes;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -36,8 +36,8 @@ public class WaveyCapesBootstrap {
 
     public WaveyCapesBootstrap() {
         //? if < 1.21.9 {
-        /^
-         if(FMLEnvironment.dist == Dist.CLIENT) {
+        
+         /^if(FMLEnvironment.dist == Dist.CLIENT) {
          ^///? } else {
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {

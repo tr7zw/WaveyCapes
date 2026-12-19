@@ -5,9 +5,9 @@ package dev.tr7zw.waveycapes.render;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 //? } else {
-/*
- import com.mojang.math.Matrix4f;
- import com.mojang.math.Vector4f;
+
+/*import com.mojang.math.Matrix4f;
+import com.mojang.math.Vector4f;
 *///? }
    //? if < 1.21.2 {
 
@@ -93,8 +93,8 @@ public class CustomCapeRenderer {
 
             positionMatrices[part].set(poseStack.last().pose());
             //? } else {
-            /*
-             positionMatrices[part] = new Matrix4f(poseStack.last().pose());
+
+            /*positionMatrices[part] = new Matrix4f(poseStack.last().pose());
             *///? }
             frontNormalVecs[part] = getNormalVec(positionMatrices[Math.max(part - 1, 0)],
                     positionMatrices[Math.max(part - 1, 0)], positionMatrices[part], CAPE_WIDTH / 2F,
@@ -260,10 +260,10 @@ public class CustomCapeRenderer {
 
         var entity = capeRenderInfo.getAvatar();
         //? } else if >= 1.21.2 {
-        /*
-        var entity = capeRenderInfo.getEntity();
-         */
-        //? }
+
+        /*var entity = capeRenderInfo.getEntity();
+         
+        *///? }
 
         //? if >= 26.3 {
 
@@ -272,13 +272,13 @@ public class CustomCapeRenderer {
         poseStack.rotate(MathUtil.ZP.rotationDegrees(renderState.capeLean2 / 2.0F));
         poseStack.rotate(MathUtil.YP.rotationDegrees(180.0F - renderState.capeLean2 / 2.0F));
         //? } else if >= 1.21.2 {
-        /*
-        poseStack.mulPose(MathUtil.XP.rotationDegrees(6.0F + renderState.capeLean / 2.0F + renderState.capeFlap
+
+        /*poseStack.mulPose(MathUtil.XP.rotationDegrees(6.0F + renderState.capeLean / 2.0F + renderState.capeFlap
                 + getNatrualWindSwing(part, entity.isUnderWater())));
         poseStack.mulPose(MathUtil.ZP.rotationDegrees(renderState.capeLean2 / 2.0F));
         poseStack.mulPose(MathUtil.YP.rotationDegrees(180.0F - renderState.capeLean2 / 2.0F));
-         */
-        //? } else {
+         
+        *///? } else {
 
         /*modifyPoseStackVanilla(poseStack, (AbstractClientPlayer) capeRenderInfo.getEntity(), h, part);
         *///? }
@@ -331,12 +331,12 @@ public class CustomCapeRenderer {
         poseStack.rotate(MathUtil.ZP.rotationDegrees(sidewaysRotationOffset / 2.0F));
         poseStack.rotate(MathUtil.YP.rotationDegrees(180.0F - sidewaysRotationOffset / 2.0F));
         //? } else {
-        /*
-                poseStack.mulPose(MathUtil.XP.rotationDegrees(6.0F + height + naturalWindSwing));
+
+        /*poseStack.mulPose(MathUtil.XP.rotationDegrees(6.0F + height + naturalWindSwing));
         poseStack.mulPose(MathUtil.ZP.rotationDegrees(sidewaysRotationOffset / 2.0F));
         poseStack.mulPose(MathUtil.YP.rotationDegrees(180.0F - sidewaysRotationOffset / 2.0F));
-         */
-        //? }
+        
+        *///? }
 
         poseStack.translate(-z / PART_COUNT, y / PART_COUNT, x / PART_COUNT); // movement from the simulation
         // offsetting so the rotation is on the cape part
@@ -347,11 +347,11 @@ public class CustomCapeRenderer {
         //? if >= 26.3 {
         poseStack.rotate(MathUtil.XP.rotationDegrees(-partRotation)); // apply actual rotation
         //? } else {
-        /*
-        poseStack.mulPose(MathUtil.XP.rotationDegrees(-partRotation)); // apply actual rotation
-         */
-        //? }
-        // undoing the rotation
+
+        /*poseStack.mulPose(MathUtil.XP.rotationDegrees(-partRotation)); // apply actual rotation
+         
+        *///? }
+           // undoing the rotation
         poseStack.translate(0, -part * 1f / PART_COUNT, -part * (0) / PART_COUNT);
         poseStack.translate(0, -(0.48 / 16), (0.48 / 16));
 
@@ -457,9 +457,9 @@ public class CustomCapeRenderer {
 
         Vector4f vector4f = matrix.transform(TRANSFORM_SCRATCH.set(x, y, z, 1));
         //? } else {
-        /*
-         Vector4f vector4f = new Vector4f(x, y, z, 1);
-         vector4f.transform(matrix);
+
+        /*Vector4f vector4f = new Vector4f(x, y, z, 1);
+        vector4f.transform(matrix);
         *///? }
         dest.x = vector4f.x();
         dest.y = vector4f.y();

@@ -18,8 +18,8 @@ import net.minecraft.world.entity.LivingEntity;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 //? } else {
-/^
- import com.mojang.math.Matrix4f;
+
+ /^import com.mojang.math.Matrix4f;
  import com.mojang.math.Vector4f;
 ^///? }
 

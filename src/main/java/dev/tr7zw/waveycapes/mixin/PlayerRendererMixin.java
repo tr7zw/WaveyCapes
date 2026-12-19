@@ -22,10 +22,10 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 
 //? }
 //? if < 1.17.0 {
-/*
- import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
- import com.mojang.blaze3d.vertex.PoseStack;
- import net.minecraft.client.renderer.MultiBufferSource;
+
+/*import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 *///? } else {
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -69,11 +69,11 @@ public abstract class PlayerRendererMixin
        super(context, entityModel, f);
     }
     *///? } else {
-    /*
-     public PlayerRendererMixin(EntityRenderDispatcher entityRenderDispatcher,
-            PlayerModel<AbstractClientPlayer> entityModel, float f) {
-        super(entityRenderDispatcher, entityModel, f);
-     }
+
+    /*public PlayerRendererMixin(EntityRenderDispatcher entityRenderDispatcher,
+           PlayerModel<AbstractClientPlayer> entityModel, float f) {
+       super(entityRenderDispatcher, entityModel, f);
+    }
     *///? }
 
     @Inject(method = "<init>*", at = @At("RETURN"))
@@ -84,15 +84,15 @@ public abstract class PlayerRendererMixin
 
     // Dirty 1.16 workaround for slim skins for whatever reason not working right
     //? if < 1.17.0 {
-    /*
-     @Inject(method = "render", at = @At("HEAD"))
-     public void renderLegacyWorkaround(AbstractClientPlayer abstractClientPlayer, float f, float g, PoseStack poseStack,
-            MultiBufferSource multiBufferSource, int i, CallbackInfo ci) {
-        if(!injectedCape) {
-            addLayer(new CustomCapeRenderLayer(this));
-            injectedCape = true;
-        }
-     }
+
+    /*@Inject(method = "render", at = @At("HEAD"))
+    public void renderLegacyWorkaround(AbstractClientPlayer abstractClientPlayer, float f, float g, PoseStack poseStack,
+           MultiBufferSource multiBufferSource, int i, CallbackInfo ci) {
+       if(!injectedCape) {
+           addLayer(new CustomCapeRenderLayer(this));
+           injectedCape = true;
+       }
+    }
     *///? }
 
 }

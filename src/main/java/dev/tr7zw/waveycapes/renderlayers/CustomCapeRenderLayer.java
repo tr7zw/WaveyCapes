@@ -4,7 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.tr7zw.transition.mc.*;
 import dev.tr7zw.transition.mc.entitywrapper.PlayerWrapper;
 import dev.tr7zw.waveycapes.WaveyCapesBase;
-
+import dev.tr7zw.waveycapes.render.*;
+import dev.tr7zw.waveycapes.support.*;
 import dev.tr7zw.waveycapes.versionless.*;
 import dev.tr7zw.waveycapes.versionless.util.*;
 import net.minecraft.client.Minecraft;
@@ -47,8 +48,8 @@ import net.minecraft.client.player.AbstractClientPlayer;
 public class CustomCapeRenderLayer
         extends RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, PlayerModel> {
     //? } else if >= 1.21.2 {
-    /*
-     public class CustomCapeRenderLayer extends RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, PlayerModel> {
+
+    /*public class CustomCapeRenderLayer extends RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, PlayerModel> {
     *///? } else {
 
     /*public class CustomCapeRenderLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
@@ -61,10 +62,10 @@ public class CustomCapeRenderLayer
         super(renderLayerParent);
     }
     //? } else if >= 1.21.2 {
-    /*
-     public CustomCapeRenderLayer(RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, PlayerModel> renderLayerParent) {
-        super(renderLayerParent);
-     }
+
+    /*public CustomCapeRenderLayer(RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, PlayerModel> renderLayerParent) {
+       super(renderLayerParent);
+    }
     *///? } else {
 
     /*public CustomCapeRenderLayer(
@@ -81,11 +82,11 @@ public class CustomCapeRenderLayer
         PlayerWrapper capeRenderInfo = new PlayerWrapper(renderState);
         float delta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         //? } else if >= 1.21.2 {
-        /*
-         public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight,
-                net.minecraft.client.renderer.entity.state.AvatarRenderState renderState, float yRot, float xRot) {
-            PlayerWrapper capeRenderInfo = new PlayerWrapper(renderState);
-                 float delta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+
+        /*public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight,
+               net.minecraft.client.renderer.entity.state.AvatarRenderState renderState, float yRot, float xRot) {
+           PlayerWrapper capeRenderInfo = new PlayerWrapper(renderState);
+                float delta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         *///? } else {
 
         /*public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight,
@@ -102,14 +103,37 @@ public class CustomCapeRenderLayer
         }
         // Fallback for avatars not backed by an entity, like the player preview in the main menu
         //? if >= 1.21.9 {
-        if (capeRenderInfo.getAvatar() == null && renderState.skin.cape() != null && renderState.showCape
-                && WaveyCapesBase.getINSTANCE().getCapeLayer() != null) {
+        if (((capeRenderInfo.getAvatar() == null && renderState.skin.cape() != null && renderState.showCape)
+                || forceVanilla(capeRenderInfo)) && WaveyCapesBase.getINSTANCE().getCapeLayer() != null) {
             WaveyCapesBase.getINSTANCE().getCapeLayer().submit(poseStack, submitNodeCollector, packedLight, renderState,
                     f, g);
             return;
         }
 
-        //? }
+        //? } else if >= 1.21.2 {
+        /*if (((capeRenderInfo.getEntity() == null && renderState.skin.capeTexture() != null && renderState.showCape) || forceVanilla(capeRenderInfo))
+                && WaveyCapesBase.getINSTANCE().getCapeLayer() != null) {
+            WaveyCapesBase.getINSTANCE().getCapeLayer().render(poseStack, multiBufferSource, packedLight, renderState,
+                    yRot, xRot);
+            return;
+        }
+        *///? } else if >= 1.20.2 {
+        /*if (((capeRenderInfo.getEntity() == null && renderState.getSkin().capeTexture() != null) || forceVanilla(capeRenderInfo))
+                && WaveyCapesBase.getINSTANCE().getCapeLayer() != null) {
+            WaveyCapesBase.getINSTANCE().getCapeLayer().render(poseStack, multiBufferSource, packedLight, renderState,
+                    f, g, delta, j, k, l);
+            return;
+        }
+        
+        *///? } else {
+        /*if (((capeRenderInfo.getEntity() == null && renderState.isCapeLoaded()) || forceVanilla(capeRenderInfo))
+                && WaveyCapesBase.getINSTANCE().getCapeLayer() != null) {
+            WaveyCapesBase.getINSTANCE().getCapeLayer().render(poseStack, multiBufferSource, packedLight, renderState,
+                    f, g, delta, j, k, l);
+            return;
+        }
+        
+        *///? }
 
         poseStack.pushPose();
         //? if >= 1.21.2 {
@@ -127,8 +151,8 @@ public class CustomCapeRenderLayer
 
             if (capeRenderInfo.getAvatar() instanceof CapeHolder capeHolder && capeHolder.canUpdateGravityVector()) {
                 //? } else {
-                /*        if (capeRenderInfo.getEntity() instanceof CapeHolder capeHolder) {
-                 *///? }
+                /*if (capeRenderInfo.getEntity() instanceof CapeHolder capeHolder) {
+                *///? }
                 var simulation = capeHolder.getSimulation();
                 if (simulation != null) {
                     var bodyPos = MathUtil.getWorldSpacePosition(poseStack.last().pose());
@@ -173,6 +197,15 @@ public class CustomCapeRenderLayer
         *///? }
 
         poseStack.popPose();
+    }
+
+    private boolean forceVanilla(PlayerWrapper capeRenderInfo) {
+        for (ModSupport support : SupportManager.getSupportedMods()) {
+            if (support.useVanillaCapeLayer(capeRenderInfo)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

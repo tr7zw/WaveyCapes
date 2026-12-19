@@ -30,4 +30,8 @@ public interface ModSupport {
 
     public boolean blockFeatureRenderer(Object feature);
 
+    default boolean useVanillaCapeLayer(PlayerWrapper capeRenderInfo) {
+        return false;
+    }
+
 }

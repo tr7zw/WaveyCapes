@@ -75,14 +75,14 @@ public class PlayerDelegate implements MinecraftPlayer {
     }
 
     //? if <= 1.16.5 {
-    /*
-      public float getXRot() {
-          return player.xRot;
-      }
-      
-      public float getYRot() {
-          return player.yRot;
-      }
+
+    /*public float getXRot() {
+        return player.xRot;
+    }
+    
+    public float getYRot() {
+        return player.yRot;
+    }
     *///? }
 
 }

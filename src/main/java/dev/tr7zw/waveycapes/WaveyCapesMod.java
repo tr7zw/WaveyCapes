@@ -13,8 +13,8 @@ public class WaveyCapesMod extends WaveyCapesBase implements ClientModInitialize
         init();
     }
     //? } else {
-    /*
-    public class WaveyCapesMod extends WaveyCapesBase {
+
+    /*public class WaveyCapesMod extends WaveyCapesBase {
     *///? }
 
     @Override
@@ -36,8 +36,8 @@ public class WaveyCapesMod extends WaveyCapesBase implements ClientModInitialize
         }
 
         //? if (fabric || neoforge) && 1.21.11 {
-        /*
-        if (doesClassExist("com.wynntils.services.cosmetics.type.WynntilsCapeLayer")) {
+
+        /*if (doesClassExist("com.wynntils.services.cosmetics.type.WynntilsCapeLayer")) {
             SupportManager.mods.add(new WynntilsSupport());
             LOGGER.info("Wavey Capes loaded Wynntils support!");
         }

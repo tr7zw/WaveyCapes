@@ -76,8 +76,8 @@ public class CapeNodeCollector {
             customCapeRenderer.render(playerWrapper, renderer, vertexConsumer, sharedStack, packedLight, delta);
         });
         //? } else if >= 1.21.9 {
-        /*
-        if (capeInfo.isGlint()) {
+
+        /*if (capeInfo.isGlint()) {
             submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityGlint(), (pose, vertexConsumer) -> {
                 PoseStack sharedStack = new PoseStack();
                 sharedStack.last().set(pose);
@@ -90,8 +90,8 @@ public class CapeNodeCollector {
             sharedStack.last().set(pose);
             customCapeRenderer.render(playerWrapper, renderer, vertexConsumer, sharedStack, packedLight, delta);
         });
-         */
-        //? } else {
+         
+        *///? } else {
 
         /*VertexConsumer vertexConsumer;
         if (capeInfo.isGlint()) {
