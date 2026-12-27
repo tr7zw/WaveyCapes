@@ -34,4 +34,8 @@ public interface ModSupport {
         return false;
     }
 
+    default boolean hasHiddenChestplate(PlayerWrapper capeRenderInfo) {
+        return false;
+    }
+
 }

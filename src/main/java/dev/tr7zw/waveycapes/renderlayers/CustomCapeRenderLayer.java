@@ -142,7 +142,7 @@ public class CustomCapeRenderLayer
         //? }
         getParentModel().body.translateAndRotate(poseStack);
 
-        if (capeRenderInfo.hasChestplateEquipped()) {
+        if (capeRenderInfo.hasChestplateEquipped() && !hasHiddenChestplate(capeRenderInfo)) {
             poseStack.translate(0.0F, -0.053125F, 0.06875F);
         }
 
@@ -202,6 +202,15 @@ public class CustomCapeRenderLayer
     private boolean forceVanilla(PlayerWrapper capeRenderInfo) {
         for (ModSupport support : SupportManager.getSupportedMods()) {
             if (support.useVanillaCapeLayer(capeRenderInfo)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean hasHiddenChestplate(PlayerWrapper capeRenderInfo) {
+        for (ModSupport support : SupportManager.getSupportedMods()) {
+            if (support.hasHiddenChestplate(capeRenderInfo)) {
                 return true;
             }
         }

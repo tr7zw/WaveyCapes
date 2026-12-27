@@ -31,6 +31,13 @@ public class WynntilsSupport implements ModSupport {
         return feature instanceof WynntilsCapeLayer;
     }
 
+    //? if 26.4 {
+    @Override
+    public boolean hasHiddenChestplate(PlayerWrapper capeRenderInfo) {
+        return !WynntilsCapeLayer.hasVisibleChestplate(capeRenderInfo.getRenderState());
+    }
+    //? }
+
     private static class WynntilsRenderer implements CapeRenderer {
 
         @Override
