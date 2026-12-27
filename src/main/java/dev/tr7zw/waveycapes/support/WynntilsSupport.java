@@ -1,5 +1,5 @@
-//? if (fabric || neoforge) && 1.21.11 {
-/*package dev.tr7zw.waveycapes.support;
+//? if ((fabric || neoforge) && 1.21.11) || (fabric && 26.4) {
+package dev.tr7zw.waveycapes.support;
 
 import com.wynntils.core.components.*;
 import com.wynntils.services.cosmetics.type.*;
@@ -43,4 +43,4 @@ public class WynntilsSupport implements ModSupport {
     }
 
 }
-*///? }
+//? }
