@@ -35,13 +35,13 @@ public class WaveyCapesMod extends WaveyCapesBase implements ClientModInitialize
             LOGGER.info("Wavey Capes loaded Ears support!");
         }
 
-        //? if (fabric || neoforge) && 1.21.11 {
+        //? if ((fabric || neoforge) && 1.21.11) || (fabric && 26.4) {
 
-        /*if (doesClassExist("com.wynntils.services.cosmetics.type.WynntilsCapeLayer")) {
+        if (doesClassExist("com.wynntils.services.cosmetics.type.WynntilsCapeLayer")) {
             SupportManager.mods.add(new WynntilsSupport());
             LOGGER.info("Wavey Capes loaded Wynntils support!");
         }
-        *///? }
+        //? }
     }
 
     @Override

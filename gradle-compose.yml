@@ -20,6 +20,7 @@ replacements:
       compileOnly 'maven.modrinth:minecraftcapes:fabric-26.1-1.1.0'\n
       compileOnly 'maven.modrinth:shoulder-surfing-reloaded:MCDpnF47'\n
       compileOnly 'net.labymod.labymod4:api:4.6.16+'\n
+      compileOnly 'maven.modrinth:wynntils:TcyBzeVu'\n
 
       } else {\n
       modCompileOnly 'maven.modrinth:dU5Gb9Ab:bdIOz8t1'\n

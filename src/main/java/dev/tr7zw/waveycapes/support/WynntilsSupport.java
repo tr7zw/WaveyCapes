@@ -1,5 +1,5 @@
-//? if (fabric || neoforge) && 1.21.11 {
-/*package dev.tr7zw.waveycapes.support;
+//? if ((fabric || neoforge) && 1.21.11) || (fabric && 26.4) {
+package dev.tr7zw.waveycapes.support;
 
 import com.wynntils.core.components.*;
 import com.wynntils.services.cosmetics.type.*;
@@ -31,6 +31,13 @@ public class WynntilsSupport implements ModSupport {
         return feature instanceof WynntilsCapeLayer;
     }
 
+    //? if 26.4 {
+    @Override
+    public boolean hasHiddenChestplate(PlayerWrapper capeRenderInfo) {
+        return !WynntilsCapeLayer.hasVisibleChestplate(capeRenderInfo.getRenderState());
+    }
+    //? }
+
     private static class WynntilsRenderer implements CapeRenderer {
 
         @Override
@@ -43,4 +50,4 @@ public class WynntilsSupport implements ModSupport {
     }
 
 }
-*///? }
+//? }
